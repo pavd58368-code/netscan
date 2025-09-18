@@ -1,0 +1,48 @@
+sudo nmap -sS -sV -O -T4 192.168.1.0/24 
+
+// using this command we can see result about our homenetwork and all devices
+
+Example of output:
+
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-09-15 21:35 PDT
+Nmap scan report for SAX1V1R.lan (192.168.1.1)
+Host is up (0.011s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT    STATE SERVICE  VERSION
+53/tcp  open  domain   Cloudflare public DNS             //OPen port
+80/tcp  open  http     lighttpd 1.4.59                   //OPen port
+443/tcp open  ssl/http lighttpd 1.4.59                   //OPen port
+MAC Address: 00:00:00:00:00:00 (Sercomm Philippines)     // Mac address -  - give us more informanion about device with this mac
+Device type: general purpose
+Running: Linux 4.X
+OS CPE: cpe:/o:linux:linux_kernel:4
+OS details: Linux 4.19 - 5.15                            // OS  
+Network Distance: 1 hop
+
+Nmap scan report for MBP-Pavel.lan (192.168.1.10)
+Host is up (0.088s latency).
+All 1000 scanned ports on MBP-Pavel.lan (192.168.1.10) are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+MAC Address: 00:00:00:00:00:00 (Apple)
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: switch|VoIP phone
+Running: Dell embedded, Grandstream embedded
+OS CPE: cpe:/h:dell:powerconnect_2708 cpe:/h:grandstream:gxp2000
+OS details: Dell PowerConnect 2708 switch, Grandstream GXP2000 VoIP phone, Grandstream GXP2020 VoIP phone
+Network Distance: 1 hop
+
+Nmap scan report for Ring-649a63464CDD.lan (192.168.1.24)
+Host is up (0.014s latency).
+All 1000 scanned ports on Ring-649a63464CDD.lan (192.168.1.24) are in ignored states.
+Not shown: 1000 closed tcp ports (reset)
+MAC Address: 00:00:00:00:00:00 (Ring)
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: specialized
+Running: Meross embedded
+OS details: Meross smart light bulb, Meross smart plug
+Network Distance: 1 hop
+
+------------------
+We can see open ports, Macadress, OS. 
+You can scan your network and see devices that are using the network. 
+If you do not have any information about OS, ports or any other information you can use "curl -s "https://api.macvendors.com/00:00:00:00:00:00"" and get additional information about company who made that device
